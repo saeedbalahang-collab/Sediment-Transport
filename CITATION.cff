@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the associated paper and the two U.S. Geological Survey reports from which the data were compiled."
+title: "Time versus place in the transferability of machine-learning bed-load models: evidence from the lower Snake and Clearwater Rivers"
+type: software
+authors:
+  - family-names: Balahang
+    given-names: Saeed
+  - family-names: Abdi Chooplou
+    given-names: Chonoor
+  - family-names: Abolfathi
+    given-names: Soroush
+license: MIT
+repository-code: "https://github.com/saeedbalahang-collab/Sediment-Transport"
