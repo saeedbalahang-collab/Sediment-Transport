@@ -1,0 +1,46 @@
+scenario,model,spearman
+A1 time: S-hist -> S-mod,Lin: log theta,0.9029
+A1 time: S-hist -> S-mod,Lin: log theta + log d*,0.8941
+A1 time: S-hist -> S-mod,GBM (5 predictors),0.9529
+A1 time: S-hist -> S-mod,GBM tuned (Optuna),0.9529
+A1 time: S-hist -> S-mod,Rating curve (log Qb ~ log Q),0.4562
+A2 space: S-hist -> C-hist,Lin: log theta,0.5758
+A2 space: S-hist -> C-hist,Lin: log theta + log d*,0.5772
+A2 space: S-hist -> C-hist,GBM (5 predictors),0.3115
+A2 space: S-hist -> C-hist,GBM tuned (Optuna),0.1977
+A2 space: S-hist -> C-hist,Rating curve (log Qb ~ log Q),0.6452
+A3 space+time: S-hist -> C-mod,Lin: log theta,0.8727
+A3 space+time: S-hist -> C-mod,Lin: log theta + log d*,0.8091
+A3 space+time: S-hist -> C-mod,GBM (5 predictors),0.6902
+A3 space+time: S-hist -> C-mod,GBM tuned (Optuna),0.8434
+A3 space+time: S-hist -> C-mod,Rating curve (log Qb ~ log Q),0.5273
+A4 chronological: Snake <=2009 -> 2010-11,Lin: log theta,0.7833
+A4 chronological: Snake <=2009 -> 2010-11,Lin: log theta + log d*,0.7833
+A4 chronological: Snake <=2009 -> 2010-11,GBM (5 predictors),0.8285
+A4 chronological: Snake <=2009 -> 2010-11,GBM tuned (Optuna),0.85
+A4 chronological: Snake <=2009 -> 2010-11,Rating curve (log Qb ~ log Q),0.2167
+A5 chronological+place: Snake <=2009 -> C-mod,Lin: log theta,0.8727
+A5 chronological+place: Snake <=2009 -> C-mod,Lin: log theta + log d*,0.8091
+A5 chronological+place: Snake <=2009 -> C-mod,GBM (5 predictors),0.7863
+A5 chronological+place: Snake <=2009 -> C-mod,GBM tuned (Optuna),0.7863
+A5 chronological+place: Snake <=2009 -> C-mod,Rating curve (log Qb ~ log Q),0.5273
+LOGO: all others -> Clearwater-hist,Lin: log theta,0.5758
+LOGO: all others -> Clearwater-hist,Lin: log theta + log d*,0.5676
+LOGO: all others -> Clearwater-hist,GBM (5 predictors),0.5891
+LOGO: all others -> Clearwater-hist,GBM tuned (Optuna),0.5048
+LOGO: all others -> Clearwater-hist,Rating curve (log Qb ~ log Q),0.6452
+LOGO: all others -> Clearwater-mod,Lin: log theta,0.8727
+LOGO: all others -> Clearwater-mod,Lin: log theta + log d*,0.9182
+LOGO: all others -> Clearwater-mod,GBM (5 predictors),0.7798
+LOGO: all others -> Clearwater-mod,GBM tuned (Optuna),0.8991
+LOGO: all others -> Clearwater-mod,Rating curve (log Qb ~ log Q),0.5273
+LOGO: all others -> Snake-hist,Lin: log theta,0.8542
+LOGO: all others -> Snake-hist,Lin: log theta + log d*,0.7245
+LOGO: all others -> Snake-hist,GBM (5 predictors),0.8299
+LOGO: all others -> Snake-hist,GBM tuned (Optuna),0.7476
+LOGO: all others -> Snake-hist,Rating curve (log Qb ~ log Q),0.3703
+LOGO: all others -> Snake-mod,Lin: log theta,0.9029
+LOGO: all others -> Snake-mod,Lin: log theta + log d*,0.8765
+LOGO: all others -> Snake-mod,GBM (5 predictors),0.9471
+LOGO: all others -> Snake-mod,GBM tuned (Optuna),0.9471
+LOGO: all others -> Snake-mod,Rating curve (log Qb ~ log Q),0.4562

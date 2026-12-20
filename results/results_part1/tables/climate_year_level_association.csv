@@ -1,0 +1,10 @@
+scope,covariate,spearman_rho,p_value
+modern river-years (n=8),prev_peak,-0.7381,0.0366
+modern river-years (n=8),wy_peak,0.0476,0.9108
+modern river-years (n=8),ct,0.1429,0.7358
+modern river-years (n=8),q30,-0.2619,0.5309
+modern river-years (n=8),flow_pct,-0.5714,0.139
+Clearwater-hist (n=8 years),prev_peak,-0.2857,0.4927
+Clearwater-mod (n=4 years),prev_peak,-0.8,0.2
+Snake-hist (n=7 years),prev_peak,-0.1071,0.8192
+Snake-mod (n=4 years),prev_peak,-0.8,0.2

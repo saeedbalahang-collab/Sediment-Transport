@@ -1,0 +1,13 @@
+target,model,k,rmse_unadapted,rmse_chronological,rmse_random_median
+Snake-mod,Lin: log theta,3,1.0102,0.6075,0.5394
+Snake-mod,Lin: log theta,5,0.9934,0.505,0.5499
+Snake-mod,Rating curve,3,0.8601,0.4891,0.4846
+Snake-mod,Rating curve,5,0.8647,0.4703,0.4748
+Clearwater-hist,Lin: log theta,3,0.5396,0.3956,0.4011
+Clearwater-hist,Lin: log theta,5,0.5222,0.4016,0.3974
+Clearwater-hist,Rating curve,3,0.4085,0.4288,0.4048
+Clearwater-hist,Rating curve,5,0.3502,0.4393,0.4016
+Clearwater-mod,Lin: log theta,3,0.7612,0.6163,0.4291
+Clearwater-mod,Lin: log theta,5,0.7959,0.4844,0.4395
+Clearwater-mod,Rating curve,3,0.8448,0.6874,0.5945
+Clearwater-mod,Rating curve,5,0.8941,0.6622,0.5917

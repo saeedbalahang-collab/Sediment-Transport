@@ -1,0 +1,10 @@
+scenario,model,n_train,n,RMSE,MAE,bias,R2,GMR,within2,within5,MdAPE_Qb
+A1 time: S-hist -> S-mod,Rating curve (log Qb ~ log Q),45,16,0.81876,0.70022,0.70022,-1.99604,5.01441,0.1875,0.5,357.15689
+A2 space: S-hist -> C-hist,Rating curve (log Qb ~ log Q),45,47,0.39586,0.27027,-0.1231,0.32786,0.75319,0.7234,0.91489,38.61532
+A3 space+time: S-hist -> C-mod,Rating curve (log Qb ~ log Q),45,11,0.75169,0.59844,0.53581,-0.25962,3.43408,0.45455,0.54545,396.74312
+A4 chronological: Snake <=2009 -> 2010-11,Rating curve (log Qb ~ log Q),52,9,0.82912,0.67174,0.65769,-3.63161,4.54666,0.33333,0.44444,402.26411
+A5 chronological+place: Snake <=2009 -> C-mod,Rating curve (log Qb ~ log Q),52,11,0.63659,0.4981,0.36978,0.0966,2.34305,0.36364,0.81818,185.72323
+LOGO: all others -> Clearwater-hist,Rating curve (log Qb ~ log Q),72,47,0.58347,0.46532,-0.42887,-0.46019,0.3725,0.34043,0.85106,60.15517
+LOGO: all others -> Clearwater-mod,Rating curve (log Qb ~ log Q),108,11,0.7883,0.64788,0.55631,-0.38531,3.60003,0.45455,0.45455,502.24671
+LOGO: all others -> Snake-hist,Rating curve (log Qb ~ log Q),74,45,0.63221,0.52868,-0.42328,-0.35287,0.37733,0.28889,0.68889,69.57594
+LOGO: all others -> Snake-mod,Rating curve (log Qb ~ log Q),103,16,0.76935,0.64866,0.64866,-1.64538,4.45307,0.3125,0.5625,292.95365

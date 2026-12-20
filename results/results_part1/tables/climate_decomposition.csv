@@ -1,0 +1,7 @@
+river,component,ratio,p05,p95,mean_yield_hist_kt,mean_yield_modern_kt,n_hist_years,n_modern_years,q_min,q_max
+Snake,Total (modern / historical),0.17353,0.10647,0.34318,65.82729,11.42285,7,4,878.0,4020.9856
+Snake,"Flow-regime part (modern flows, historical rating)",0.91424,0.76185,1.04918,65.82729,11.42285,7,4,878.0,4020.9856
+Snake,Rating part (modern / historical rating),0.1898,0.11826,0.39579,65.82729,11.42285,7,4,878.0,4020.9856
+Clearwater,Total (modern / historical),0.23332,0.12432,0.61558,16.09452,3.75525,8,4,312.0,2740.0
+Clearwater,"Flow-regime part (modern flows, historical rating)",1.0521,1.01322,1.0668,16.09452,3.75525,8,4,312.0,2740.0
+Clearwater,Rating part (modern / historical rating),0.22177,0.11789,0.58876,16.09452,3.75525,8,4,312.0,2740.0

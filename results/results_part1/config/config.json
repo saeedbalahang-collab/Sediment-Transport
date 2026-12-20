@@ -1,0 +1,65 @@
+{
+  "data_path": "DataMM.csv",
+  "out_dir": "results_part1",
+  "seed": 42,
+  "hist_last_year": 1981,
+  "theta_c": 0.047,
+  "short_ton_units": true,
+  "gbm": {
+    "n_estimators": 200,
+    "max_depth": 2,
+    "learning_rate": 0.05,
+    "subsample": 0.8,
+    "min_child_weight": 2,
+    "reg_lambda": 5.0
+  },
+  "cv_splits": 5,
+  "cv_repeats": 10,
+  "bootstrap_B": 3000,
+  "fewshot_reps": 100,
+  "fewshot_w_target": 10.0,
+  "fewshot_k": {
+    "Snake-mod": [
+      0,
+      2,
+      3,
+      5,
+      8,
+      10
+    ],
+    "Clearwater-hist": [
+      0,
+      2,
+      3,
+      5,
+      8,
+      10,
+      15
+    ],
+    "Clearwater-mod": [
+      0,
+      2,
+      3,
+      5
+    ]
+  },
+  "tune": {
+    "n_trials": 40,
+    "inner_splits": 5,
+    "inner_repeats": 2,
+    "outer_repeats": 3
+  },
+  "sens": {
+    "n_multipliers": [
+      0.8,
+      0.9,
+      1.0,
+      1.1,
+      1.2
+    ],
+    "mc_draws": 200,
+    "mc_cv": 0.2,
+    "boot": 1000
+  },
+  "run_climate": true
+}

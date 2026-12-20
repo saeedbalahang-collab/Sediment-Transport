@@ -1,0 +1,2 @@
+model,n,RMSE,MAE,bias,R2,GMR,within2,within5,MdAPE_Qb
+Rating curve (log Qb ~ log Q),45,0.46503,0.35048,0.00969,0.26801,1.02257,0.57778,0.8,47.47085

@@ -1,0 +1,11 @@
+scenario,model,n,RMSE,MAE,bias,R2,GMR,within2,within5,MdAPE_Qb
+A1 time: S-hist -> S-mod,"XGBoost, no grain size (Q, W, D, V, S)",16,0.52293,0.41206,0.3968,-0.22218,2.49343,0.375,0.875,155.77751
+A1 time: S-hist -> S-mod,"XGBoost, theta only",16,0.88536,0.73628,0.67871,0.39176,4.77208,0.1875,0.5625,322.56007
+A2 space: S-hist -> C-hist,"XGBoost, no grain size (Q, W, D, V, S)",47,0.62213,0.53102,-0.15818,-0.66013,0.69473,0.25532,0.7234,81.09165
+A2 space: S-hist -> C-hist,"XGBoost, theta only",47,0.87901,0.82984,-0.76106,-0.97259,0.17336,0.04255,0.23404,88.48909
+A3 space+time: S-hist -> C-mod,"XGBoost, no grain size (Q, W, D, V, S)",11,0.89018,0.6896,0.45508,-0.7665,2.85152,0.27273,0.63636,129.84369
+A3 space+time: S-hist -> C-mod,"XGBoost, theta only",11,0.83025,0.7534,0.60517,0.34887,4.02873,0.09091,0.36364,417.9651
+A4 chronological: Snake <=2009 -> 2010-11,"XGBoost, no grain size (Q, W, D, V, S)",9,0.5853,0.4659,0.38829,-1.30814,2.44505,0.33333,0.77778,138.58449
+A4 chronological: Snake <=2009 -> 2010-11,"XGBoost, theta only",9,0.98476,0.81185,0.74205,0.30833,5.52135,0.11111,0.55556,386.89141
+A5 chronological+place: Snake <=2009 -> C-mod,"XGBoost, no grain size (Q, W, D, V, S)",11,0.72981,0.56195,0.20475,-0.18735,1.60232,0.36364,0.72727,73.76403
+A5 chronological+place: Snake <=2009 -> C-mod,"XGBoost, theta only",11,0.77091,0.67055,0.48188,0.43862,3.03304,0.09091,0.45455,309.87974

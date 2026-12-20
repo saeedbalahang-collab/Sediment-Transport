@@ -1,0 +1,9 @@
+model,group,False,share_of_grain_size_derived_predictors
+GBM (5 predictors),Clearwater-hist,0.013,0.987
+GBM (5 predictors),Clearwater-mod,0.0058,0.9942
+GBM (5 predictors),Snake-hist,0.057,0.943
+GBM (5 predictors),Snake-mod,0.0373,0.9627
+GBM tuned (Optuna),Clearwater-hist,0.0085,0.9915
+GBM tuned (Optuna),Clearwater-mod,0.0011,0.9989
+GBM tuned (Optuna),Snake-hist,0.0728,0.9272
+GBM tuned (Optuna),Snake-mod,0.0521,0.9479

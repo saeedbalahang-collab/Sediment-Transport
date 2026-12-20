@@ -1,0 +1,15 @@
+{
+  "created_utc": "2026-12-20T07:18:04",
+  "python": "3.13.18",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "numpy": "2.4.6",
+  "pandas": "2.2.3",
+  "scipy": "1.16.3",
+  "sklearn": "1.6.1",
+  "matplotlib": "3.10.0",
+  "xgboost": "3.4.1",
+  "optuna": "5.1.0",
+  "data_file": "DataMM.csv",
+  "data_sha256": "beea644749a14022153acc011d39008ead9189f26dfc40afdb58b2444ceae9e6",
+  "data_rows": 119
+}

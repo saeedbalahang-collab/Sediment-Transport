@@ -1,0 +1,122 @@
+target,method,k,rmse_median,rmse_p10,rmse_p90,bias_median,bias_p10,bias_p90
+Clearwater-hist,GBM + pooled refit,2,0.5209,0.3828,0.7084,-0.2852,-0.4931,-0.0062
+Clearwater-hist,GBM + pooled refit,3,0.4814,0.371,0.6842,-0.2104,-0.456,-0.0091
+Clearwater-hist,GBM + pooled refit,5,0.436,0.3758,0.5967,-0.1354,-0.3638,0.0308
+Clearwater-hist,GBM + pooled refit,8,0.4212,0.366,0.5141,-0.0808,-0.2628,0.1086
+Clearwater-hist,GBM + pooled refit,10,0.4245,0.3603,0.4983,-0.0541,-0.2204,0.1071
+Clearwater-hist,GBM + pooled refit,15,0.416,0.3535,0.5034,-0.0523,-0.1712,0.1132
+Clearwater-hist,GBM + shift,2,0.4929,0.4634,0.7323,0.098,-0.5123,0.3362
+Clearwater-hist,GBM + shift,3,0.4981,0.4687,0.6141,0.0849,-0.376,0.2968
+Clearwater-hist,GBM + shift,5,0.4825,0.4527,0.5556,-0.012,-0.296,0.2496
+Clearwater-hist,GBM + shift,8,0.4787,0.4328,0.5202,0.0213,-0.1887,0.1977
+Clearwater-hist,GBM + shift,10,0.4959,0.4317,0.5432,0.0662,-0.1936,0.2251
+Clearwater-hist,GBM + shift,15,0.4671,0.4092,0.5311,-0.0074,-0.18,0.1869
+Clearwater-hist,GBM none,0,1.0006,1.0006,1.0006,-0.8919,-0.8919,-0.8919
+Clearwater-hist,GBM none,2,1.0003,0.9897,1.0093,-0.8878,-0.9137,-0.8776
+Clearwater-hist,GBM none,3,0.9998,0.9866,1.0133,-0.8865,-0.9159,-0.873
+Clearwater-hist,GBM none,5,1.0051,0.9823,1.0194,-0.8932,-0.9234,-0.8654
+Clearwater-hist,GBM none,8,1.0026,0.9711,1.0216,-0.8883,-0.924,-0.8583
+Clearwater-hist,GBM none,10,0.9989,0.9542,1.03,-0.8778,-0.9331,-0.844
+Clearwater-hist,GBM none,15,1.0031,0.9488,1.0368,-0.8943,-0.9494,-0.8323
+Clearwater-hist,GBMt + shift,2,0.4926,0.4619,0.7068,0.0736,-0.4445,0.3395
+Clearwater-hist,GBMt + shift,3,0.4965,0.4636,0.606,0.1104,-0.373,0.3113
+Clearwater-hist,GBMt + shift,5,0.4814,0.4488,0.55,-0.018,-0.2983,0.2775
+Clearwater-hist,GBMt + shift,8,0.4736,0.4353,0.5141,0.0164,-0.1924,0.2027
+Clearwater-hist,GBMt + shift,10,0.4892,0.4372,0.5416,0.051,-0.1905,0.241
+Clearwater-hist,GBMt + shift,15,0.4651,0.4168,0.5268,-0.0069,-0.173,0.1909
+Clearwater-hist,GBMt none,0,0.9795,0.9795,0.9795,-0.8694,-0.8694,-0.8694
+Clearwater-hist,GBMt none,2,0.9799,0.9677,0.9898,-0.8663,-0.8883,-0.8549
+Clearwater-hist,GBMt none,3,0.9782,0.9631,0.9935,-0.8624,-0.8932,-0.8495
+Clearwater-hist,GBMt none,5,0.9859,0.958,1.0005,-0.8713,-0.9011,-0.8399
+Clearwater-hist,GBMt none,8,0.9806,0.9509,0.9985,-0.8666,-0.9021,-0.8349
+Clearwater-hist,GBMt none,10,0.9766,0.9325,1.0085,-0.8585,-0.9099,-0.8181
+Clearwater-hist,GBMt none,15,0.9854,0.9276,1.0158,-0.8716,-0.9246,-0.8085
+Clearwater-hist,Lin + pooled refit,2,0.4491,0.4111,0.5062,-0.2449,-0.338,-0.1627
+Clearwater-hist,Lin + pooled refit,3,0.4347,0.3947,0.4971,-0.2096,-0.3342,-0.1119
+Clearwater-hist,Lin + pooled refit,5,0.4207,0.3894,0.4798,-0.1803,-0.3139,-0.0526
+Clearwater-hist,Lin + pooled refit,8,0.4029,0.3638,0.4333,-0.1155,-0.2468,-0.0078
+Clearwater-hist,Lin + pooled refit,10,0.4072,0.3533,0.4334,-0.0997,-0.257,0.0219
+Clearwater-hist,Lin + pooled refit,15,0.3955,0.2888,0.4373,-0.0794,-0.2067,0.0685
+Clearwater-hist,Lin + shift,2,0.4153,0.3825,0.6012,0.0554,-0.2333,0.285
+Clearwater-hist,Lin + shift,3,0.4008,0.3809,0.503,0.0357,-0.2481,0.2583
+Clearwater-hist,Lin + shift,5,0.4013,0.3842,0.4618,-0.0019,-0.2509,0.2146
+Clearwater-hist,Lin + shift,8,0.3998,0.3534,0.4272,0.0247,-0.1382,0.1838
+Clearwater-hist,Lin + shift,10,0.4052,0.3618,0.4327,0.024,-0.1967,0.1808
+Clearwater-hist,Lin + shift,15,0.4112,0.2848,0.4396,0.0092,-0.1226,0.1823
+Clearwater-hist,Lin none,0,0.5301,0.5301,0.5301,-0.3749,-0.3749,-0.3749
+Clearwater-hist,Lin none,2,0.5303,0.5076,0.5382,-0.3725,-0.3848,-0.3628
+Clearwater-hist,Lin none,3,0.5326,0.5102,0.5409,-0.3726,-0.3907,-0.3584
+Clearwater-hist,Lin none,5,0.5352,0.508,0.5474,-0.3751,-0.4016,-0.3521
+Clearwater-hist,Lin none,8,0.5361,0.494,0.5534,-0.3707,-0.3984,-0.3436
+Clearwater-hist,Lin none,10,0.5353,0.4836,0.5552,-0.3698,-0.4168,-0.3364
+Clearwater-hist,Lin none,15,0.5238,0.4714,0.5734,-0.372,-0.414,-0.3167
+Clearwater-mod,GBM + pooled refit,2,0.5592,0.484,0.8903,0.1486,-0.0932,0.6125
+Clearwater-mod,GBM + pooled refit,3,0.5775,0.4802,0.8724,0.1063,-0.124,0.457
+Clearwater-mod,GBM + pooled refit,5,0.5681,0.3642,0.6841,-0.009,-0.2596,0.3818
+Clearwater-mod,GBM + shift,2,0.7997,0.6983,1.1032,-0.0917,-0.6963,1.003
+Clearwater-mod,GBM + shift,3,0.7603,0.6496,0.9527,-0.0304,-0.4701,0.7065
+Clearwater-mod,GBM + shift,5,0.778,0.4191,0.9294,-0.065,-0.5925,0.4367
+Clearwater-mod,GBM none,0,0.8213,0.8213,0.8213,0.5035,0.5035,0.5035
+Clearwater-mod,GBM none,2,0.8257,0.7149,0.8821,0.4868,0.3769,0.6859
+Clearwater-mod,GBM none,3,0.8365,0.7276,0.9111,0.4952,0.3753,0.6962
+Clearwater-mod,GBM none,5,0.8076,0.6645,0.9443,0.474,0.2342,0.702
+Clearwater-mod,GBMt + shift,2,0.7458,0.6708,1.0187,-0.0917,-0.6757,0.9104
+Clearwater-mod,GBMt + shift,3,0.7272,0.6188,0.9301,-0.0326,-0.4997,0.7056
+Clearwater-mod,GBMt + shift,5,0.7432,0.4151,0.8609,-0.0263,-0.5399,0.3822
+Clearwater-mod,GBMt none,0,0.7889,0.7889,0.7889,0.4889,0.4889,0.4889
+Clearwater-mod,GBMt none,2,0.795,0.6814,0.8562,0.4723,0.3661,0.6545
+Clearwater-mod,GBMt none,3,0.7956,0.7014,0.8768,0.4801,0.3526,0.6814
+Clearwater-mod,GBMt none,5,0.7705,0.6358,0.9027,0.477,0.2435,0.6627
+Clearwater-mod,Lin + pooled refit,2,0.5534,0.4552,0.6495,0.3753,0.1459,0.5415
+Clearwater-mod,Lin + pooled refit,3,0.5277,0.4145,0.6331,0.3149,0.1408,0.5442
+Clearwater-mod,Lin + pooled refit,5,0.4901,0.3546,0.6061,0.2317,-0.0273,0.4899
+Clearwater-mod,Lin + shift,2,0.4335,0.3937,0.5954,-0.0343,-0.3763,0.5252
+Clearwater-mod,Lin + shift,3,0.4287,0.3864,0.5199,0.0036,-0.2788,0.3621
+Clearwater-mod,Lin + shift,5,0.4369,0.2865,0.5121,0.0187,-0.303,0.355
+Clearwater-mod,Lin none,0,0.6739,0.6739,0.6739,0.5655,0.5655,0.5655
+Clearwater-mod,Lin none,2,0.6882,0.6135,0.7218,0.5593,0.4971,0.661
+Clearwater-mod,Lin none,3,0.6778,0.6163,0.7351,0.5665,0.4895,0.6643
+Clearwater-mod,Lin none,5,0.6752,0.5312,0.7824,0.574,0.4278,0.7269
+Snake-mod,GBM + pooled refit,2,0.8346,0.6295,0.9289,0.6454,0.4824,0.7603
+Snake-mod,GBM + pooled refit,3,0.8154,0.5806,0.9656,0.6218,0.4245,0.7854
+Snake-mod,GBM + pooled refit,5,0.6875,0.5509,0.9394,0.5472,0.3739,0.7236
+Snake-mod,GBM + pooled refit,8,0.5922,0.4559,0.7643,0.4451,0.2502,0.6262
+Snake-mod,GBM + pooled refit,10,0.6036,0.3596,0.7682,0.432,0.181,0.6466
+Snake-mod,GBM + shift,2,0.5781,0.5406,0.807,0.0526,-0.6514,0.5121
+Snake-mod,GBM + shift,3,0.5832,0.5523,0.7409,0.0352,-0.503,0.4488
+Snake-mod,GBM + shift,5,0.595,0.4157,0.6459,0.0539,-0.3285,0.3423
+Snake-mod,GBM + shift,8,0.5911,0.3652,0.7022,-0.0223,-0.4233,0.3256
+Snake-mod,GBM + shift,10,0.5142,0.2612,0.7176,0.0422,-0.3107,0.3334
+Snake-mod,GBM none,0,0.8729,0.8729,0.8729,0.7072,0.7072,0.7072
+Snake-mod,GBM none,2,0.892,0.7424,0.9163,0.7138,0.6258,0.7712
+Snake-mod,GBM none,3,0.902,0.7289,0.9408,0.7138,0.6129,0.7913
+Snake-mod,GBM none,5,0.9101,0.7289,0.9663,0.724,0.6045,0.8142
+Snake-mod,GBM none,8,0.8211,0.6366,1.0528,0.696,0.4955,0.87
+Snake-mod,GBM none,10,0.8327,0.6489,1.1059,0.7336,0.513,0.9155
+Snake-mod,GBMt + shift,2,0.5393,0.5145,0.7612,0.0443,-0.6662,0.4574
+Snake-mod,GBMt + shift,3,0.5554,0.5157,0.6929,0.0654,-0.4802,0.3929
+Snake-mod,GBMt + shift,5,0.5608,0.3839,0.6071,0.065,-0.2933,0.3258
+Snake-mod,GBMt + shift,8,0.5537,0.3134,0.6661,-0.0545,-0.3699,0.325
+Snake-mod,GBMt + shift,10,0.487,0.2678,0.6938,0.043,-0.3182,0.3192
+Snake-mod,GBMt none,0,0.8395,0.8395,0.8395,0.6853,0.6853,0.6853
+Snake-mod,GBMt none,2,0.8578,0.7018,0.8818,0.6908,0.602,0.7425
+Snake-mod,GBMt none,3,0.8679,0.6949,0.9038,0.6976,0.5953,0.759
+Snake-mod,GBMt none,5,0.8753,0.6905,0.9375,0.7056,0.5936,0.7871
+Snake-mod,GBMt none,8,0.7926,0.6153,1.0206,0.658,0.5004,0.8478
+Snake-mod,GBMt none,10,0.7776,0.6141,1.0617,0.7122,0.4864,0.8848
+Snake-mod,Lin + pooled refit,2,0.7358,0.4928,0.9049,0.5946,0.3194,0.7437
+Snake-mod,Lin + pooled refit,3,0.6741,0.4818,0.8586,0.5057,0.2794,0.7177
+Snake-mod,Lin + pooled refit,5,0.6225,0.368,0.7577,0.4083,0.1793,0.6029
+Snake-mod,Lin + pooled refit,8,0.4716,0.2649,0.7492,0.2541,0.0375,0.5695
+Snake-mod,Lin + pooled refit,10,0.4277,0.2318,0.7344,0.2007,-0.0311,0.4938
+Snake-mod,Lin + shift,2,0.5298,0.4999,0.7919,0.0666,-0.6997,0.3935
+Snake-mod,Lin + shift,3,0.5349,0.5016,0.6675,0.0537,-0.4501,0.4492
+Snake-mod,Lin + shift,5,0.5498,0.3524,0.6131,0.0419,-0.3223,0.35
+Snake-mod,Lin + shift,8,0.5225,0.3113,0.6527,-0.0457,-0.3615,0.3789
+Snake-mod,Lin + shift,10,0.4743,0.2575,0.6886,-0.0138,-0.3234,0.3156
+Snake-mod,Lin none,0,0.9505,0.9505,0.9505,0.8255,0.8255,0.8255
+Snake-mod,Lin none,2,0.9692,0.8115,0.9988,0.8338,0.738,0.8747
+Snake-mod,Lin none,3,0.9722,0.8149,1.021,0.8356,0.7411,0.9097
+Snake-mod,Lin none,5,0.9869,0.7938,1.056,0.8386,0.7248,0.9349
+Snake-mod,Lin none,8,0.908,0.7224,1.1457,0.8027,0.6448,1.015
+Snake-mod,Lin none,10,0.8971,0.6836,1.1938,0.8169,0.6234,1.0228

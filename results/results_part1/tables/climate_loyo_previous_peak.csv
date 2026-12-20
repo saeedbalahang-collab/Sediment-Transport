@@ -1,0 +1,5 @@
+model,rmse_leave_one_river_year_out,n_samples
+Constant shift,0.49669,27
+Constant shift + log previous peak,0.41624,27
+River-specific shift,0.51591,27
+River-specific shift + log previous peak,0.43735,27

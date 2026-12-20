@@ -1,0 +1,10 @@
+scenario,GBM (5 predictors),GBM tuned (Optuna),Lin: log theta,Lin: log theta + log d*,MPM,Rating curve (log Qb ~ log Q)
+A1 time: S-hist -> S-mod,0.8729,0.8395,0.9505,1.0043,3.0057,0.8188
+A2 space: S-hist -> C-hist,1.0006,0.9795,0.5301,1.0649,2.1936,0.3959
+A3 space+time: S-hist -> C-mod,0.8213,0.7889,0.6739,0.4239,3.5291,0.7517
+A4 chronological: Snake <=2009 -> 2010-11,0.9604,0.9772,0.9541,1.1425,2.8608,0.8291
+A5 chronological+place: Snake <=2009 -> C-mod,0.732,0.7566,0.5874,0.4858,3.5291,0.6366
+LOGO: all others -> Clearwater-hist,1.0063,1.0328,0.7222,0.9193,2.1936,0.5835
+LOGO: all others -> Clearwater-mod,0.8857,0.9689,0.6358,0.7772,3.5291,0.7883
+LOGO: all others -> Snake-hist,0.7638,0.9213,0.4598,0.6227,2.4384,0.6322
+LOGO: all others -> Snake-mod,0.8639,0.8325,1.0025,0.9131,3.0057,0.7694

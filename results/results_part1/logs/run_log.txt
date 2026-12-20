@@ -1,0 +1,327 @@
+XGBoost available: True | Optuna available: True | output folder: results_part1
+Unit audit vs Clark et al. (2013) Table 8 (n = 27 modern rows):
+      W_ratio  Q_ratio  Qb_ratio_if_metric_ton  Qb_ratio_if_short_ton
+mean      1.0      1.0                  0.9072                    1.0
+min       1.0      1.0                  0.9072                    1.0
+max       1.0      1.0                  0.9072                    1.0
+Modern Qb agrees with the short-ton values of Clark et al. (2013), Table 8.
+Data SHA-256: beea644749a14022 ... | rows: 119
+yr               1972  1973  1974  1975  1976  1977  1978  1979  2008  2009  \
+grp                                                                           
+Clearwater-hist     3     4     3     6     9     2     9    11     0     0   
+Clearwater-mod      0     0     0     0     0     0     0     0     5     4   
+Snake-hist          4     3     5     6    11     0    10     6     0     0   
+Snake-mod           0     0     0     0     0     0     0     0     3     4   
+
+yr               2010  2011  
+grp                          
+Clearwater-hist     0     0  
+Clearwater-mod      1     1  
+Snake-hist          0     0  
+Snake-mod           3     6  
+
+split
+source (Snake <= 2009)                52
+not used in split                     47
+target place+time (Clearwater-mod)    11
+target time (Snake 2010-11)            9
+Name: count, dtype: int64
+
+log(phi) = log10(q*) + 0.1087   (spread 2.8e-10)
+theta = R*S/(1.65*d50): max rel. deviation = 5.5e-07
+theta/theta_c uses theta_c = 0.0470
+
+                grp   n  n_coarse_d50_ge_2mm  d50_median_mm
+0  Clearwater-hist  47                    2           0.50
+1   Clearwater-mod  11                    5           0.76
+2       Snake-hist  45                   15           0.69
+3        Snake-mod  16                    8           3.14
+
+                                 split  n_coarse   n
+0                   not used in split         2  47
+1              source (Snake <= 2009)        17  52
+2  target place+time (Clearwater-mod)         5  11
+3         target time (Snake 2010-11)         6   9
+
+      river period     years  n      Q_m3_s       W_m         D_m       V_m_s                 S d50_mm_range d50_mm_median     Qb_kg_s Qb_kg_s_median
+Clearwater   hist 1972-1979 47  312 - 2740 125 - 146 3.50 - 5.50 0.70 - 3.40 9.8e-05 - 0.00056 0.39 - 51.69          0.50 0.011 - 8.7           2.31
+Clearwater    mod 2008-2011 11  793 - 2234 132 - 140 4.23 - 5.29 1.40 - 3.01 0.00019 - 0.00066 0.38 - 72.27          0.76 0.063 - 8.8           0.45
+     Snake   hist 1972-1979 45  878 - 3770 158 - 197 3.50 - 5.80 1.60 - 3.30  0.00059 - 0.0012 0.41 - 49.78          0.69  0.062 - 59           7.78
+     Snake    mod 2008-2011 16 1158 - 4021 168 - 192 3.88 - 5.97 1.78 - 3.64  0.00064 - 0.0015 0.40 - 50.38          3.14  0.15 - 5.2           1.88
+LOO reconstruction error on historical data (log10 units; 0.043 ~ 10 %)
+     river  eD_mean  eD_std  eS_mean  eS_std  eTheta_mean  eTheta_std
+Clearwater  -0.0000  0.0028   0.0022  0.0675       0.0022      0.0675
+     Snake   0.0001  0.0111  -0.0070  0.0106      -0.0069      0.0144
+
+      river      a      b  n_mean_hist  n_in_file_modern  modern_D_file_over_powerlaw
+Clearwater 1.0083 0.2148       0.0246            0.0246                       1.0000
+     Snake 0.3407 0.3450       0.0341            0.0341                       1.0004
+
+      river                  quantity  modern_minus_hist  CI95_low  CI95_high  factor
+Clearwater log10(phi) at equal theta             -0.860    -1.183     -0.501   0.138
+Clearwater      log10(Qb) at equal Q             -0.621    -0.945     -0.278   0.239
+     Snake log10(phi) at equal theta             -0.800    -1.044     -0.564   0.159
+     Snake      log10(Qb) at equal Q             -0.696    -0.953     -0.461   0.201
+In-domain reference (Snake-hist, repeated 5-fold CV; tuned model: nested tuning inside every training fold)
+                  model  n  RMSE   MAE   bias     R2     GMR  within2  within5  MdAPE_Qb
+                    MPM 45 2.438 2.348  2.348 -6.215 222.978    0.000    0.000 33489.055
+         Lin: log theta 45 0.315 0.225 -0.001  0.879   0.997    0.778    0.978    35.872
+Lin: log theta + log d* 45 0.311 0.234  0.005  0.883   1.013    0.667    0.978    42.447
+     GBM (5 predictors) 45 0.324 0.230 -0.019  0.873   0.956    0.711    0.933    29.910
+     GBM tuned (Optuna) 45 0.328 0.244 -0.042  0.869   0.908    0.711    0.933    35.146
+
+RMSE (log10 phi)
+model                                          GBM (5 predictors)  GBM tuned (Optuna)  Lin: log theta  Lin: log theta + log d*   MPM
+scenario                                                                                                                            
+A1 time: S-hist -> S-mod                                     0.87                0.84            0.95                     1.00  3.01
+A2 space: S-hist -> C-hist                                   1.00                0.98            0.53                     1.06  2.19
+A3 space+time: S-hist -> C-mod                               0.82                0.79            0.67                     0.42  3.53
+A4 chronological: Snake <=2009 -> 2010-11                    0.96                0.98            0.95                     1.14  2.86
+A5 chronological+place: Snake <=2009 -> C-mod                0.73                0.76            0.59                     0.49  3.53
+LOGO: all others -> Clearwater-hist                          1.01                1.03            0.72                     0.92  2.19
+LOGO: all others -> Clearwater-mod                           0.89                0.97            0.64                     0.78  3.53
+LOGO: all others -> Snake-hist                               0.76                0.92            0.46                     0.62  2.44
+LOGO: all others -> Snake-mod                                0.86                0.83            1.00                     0.91  3.01
+
+bias = mean(pred - obs), log10 units; negative = under-prediction
+model                                          GBM (5 predictors)  GBM tuned (Optuna)  Lin: log theta  Lin: log theta + log d*   MPM
+scenario                                                                                                                            
+A1 time: S-hist -> S-mod                                     0.71                0.69            0.83                     0.85  2.94
+A2 space: S-hist -> C-hist                                  -0.89               -0.87           -0.37                    -0.99  1.93
+A3 space+time: S-hist -> C-mod                               0.50                0.49            0.57                     0.09  0.33
+A4 chronological: Snake <=2009 -> 2010-11                    0.78                0.79            0.79                     0.96  2.78
+A5 chronological+place: Snake <=2009 -> C-mod                0.46                0.50            0.46                    -0.18  0.33
+LOGO: all others -> Clearwater-hist                         -0.92               -0.95           -0.63                    -0.85  1.93
+LOGO: all others -> Clearwater-mod                           0.75                0.84            0.48                     0.64  0.33
+LOGO: all others -> Snake-hist                              -0.66               -0.82            0.07                    -0.42  2.35
+LOGO: all others -> Snake-mod                                0.78                0.75            0.91                     0.81  2.94
+
+share of predictions within a factor 2 of observed Qb
+model                                          GBM (5 predictors)  GBM tuned (Optuna)  Lin: log theta  Lin: log theta + log d*  MPM
+scenario                                                                                                                           
+A1 time: S-hist -> S-mod                                     0.12                0.19            0.12                     0.19  0.0
+A2 space: S-hist -> C-hist                                   0.04                0.04            0.26                     0.06  0.0
+A3 space+time: S-hist -> C-mod                               0.18                0.27            0.27                     0.55  0.0
+A4 chronological: Snake <=2009 -> 2010-11                    0.11                0.11            0.11                     0.11  0.0
+A5 chronological+place: Snake <=2009 -> C-mod                0.18                0.09            0.18                     0.45  0.0
+LOGO: all others -> Clearwater-hist                          0.02                0.00            0.11                     0.00  0.0
+LOGO: all others -> Clearwater-mod                           0.27                0.27            0.36                     0.27  0.0
+LOGO: all others -> Snake-hist                               0.11                0.09            0.53                     0.22  0.0
+LOGO: all others -> Snake-mod                                0.00                0.00            0.06                     0.06  0.0
+
+median absolute % error on the original Qb scale
+model                                          GBM (5 predictors)  GBM tuned (Optuna)  Lin: log theta  Lin: log theta + log d*        MPM
+scenario                                                                                                                                 
+A1 time: S-hist -> S-mod                                   378.72              343.95          506.09                   525.28   98449.85
+A2 space: S-hist -> C-hist                                  90.54               88.75           62.36                    89.65   12360.39
+A3 space+time: S-hist -> C-mod                             333.69              211.53          365.16                    51.70   20285.69
+A4 chronological: Snake <=2009 -> 2010-11                  370.67              419.16          427.21                   617.02  107789.30
+A5 chronological+place: Snake <=2009 -> C-mod              183.27              245.51          269.41                    63.94   20285.69
+LOGO: all others -> Clearwater-hist                         90.10               89.55           77.13                    86.07   12360.39
+LOGO: all others -> Clearwater-mod                         667.20              889.83          237.65                   609.03   20285.69
+LOGO: all others -> Snake-hist                              79.70               85.73           60.47                    73.68   33489.05
+LOGO: all others -> Snake-mod                              391.34              358.95          576.74                   412.27   98449.85
+Median RMSE / bias at k = 5 calibration samples
+         target             method  rmse_median  bias_median
+Clearwater-hist GBM + pooled refit         0.44        -0.14
+Clearwater-hist        GBM + shift         0.48        -0.01
+Clearwater-hist           GBM none         1.01        -0.89
+Clearwater-hist       GBMt + shift         0.48        -0.02
+Clearwater-hist          GBMt none         0.99        -0.87
+Clearwater-hist Lin + pooled refit         0.42        -0.18
+Clearwater-hist        Lin + shift         0.40        -0.00
+Clearwater-hist           Lin none         0.54        -0.38
+ Clearwater-mod GBM + pooled refit         0.57        -0.01
+ Clearwater-mod        GBM + shift         0.78        -0.06
+ Clearwater-mod           GBM none         0.81         0.47
+ Clearwater-mod       GBMt + shift         0.74        -0.03
+ Clearwater-mod          GBMt none         0.77         0.48
+ Clearwater-mod Lin + pooled refit         0.49         0.23
+ Clearwater-mod        Lin + shift         0.44         0.02
+ Clearwater-mod           Lin none         0.68         0.57
+      Snake-mod GBM + pooled refit         0.69         0.55
+      Snake-mod        GBM + shift         0.60         0.05
+      Snake-mod           GBM none         0.91         0.72
+      Snake-mod       GBMt + shift         0.56         0.06
+      Snake-mod          GBMt none         0.88         0.71
+      Snake-mod Lin + pooled refit         0.62         0.41
+      Snake-mod        Lin + shift         0.55         0.04
+      Snake-mod           Lin none         0.99         0.84
+     river     variable  kendall_tau  p_value  theil_sen_slope_per_yr
+     Snake         peak       0.0940   0.3173                 10.3598
+     Snake         mean      -0.0692   0.4602                 -2.3262
+     Snake           ct       0.2020   0.0311                  0.2079
+     Snake snowmelt_vol      -0.0056   0.9524                -13.4677
+Clearwater         peak      -0.3070   0.0004                -14.8506
+Clearwater         mean      -0.1423   0.1023                 -1.1508
+Clearwater           ct       0.2343   0.0071                  0.2620
+Clearwater snowmelt_vol      -0.2173   0.0125               -497.4200
+          group           covariate  spearman_rho  p_value  n
+      Snake-mod                 q30         0.029    0.914 16
+      Snake-mod                 dQ3        -0.259    0.333 16
+      Snake-mod flow_pct_for_season        -0.624    0.010 16
+Clearwater-hist                 q30         0.052    0.730 47
+Clearwater-hist                 dQ3         0.027    0.857 47
+Clearwater-hist flow_pct_for_season        -0.164    0.271 47
+ Clearwater-mod                 q30         0.064    0.853 11
+ Clearwater-mod                 dQ3        -0.191    0.574 11
+ Clearwater-mod flow_pct_for_season        -0.355    0.285 11
+RMSE (log10): rating curve vs the other models
+model                                          GBM (5 predictors)  GBM tuned (Optuna)  Lin: log theta  Lin: log theta + log d*   MPM  Rating curve (log Qb ~ log Q)
+scenario                                                                                                                                                           
+A1 time: S-hist -> S-mod                                     0.87                0.84            0.95                     1.00  3.01                           0.82
+A2 space: S-hist -> C-hist                                   1.00                0.98            0.53                     1.06  2.19                           0.40
+A3 space+time: S-hist -> C-mod                               0.82                0.79            0.67                     0.42  3.53                           0.75
+A4 chronological: Snake <=2009 -> 2010-11                    0.96                0.98            0.95                     1.14  2.86                           0.83
+A5 chronological+place: Snake <=2009 -> C-mod                0.73                0.76            0.59                     0.49  3.53                           0.64
+LOGO: all others -> Clearwater-hist                          1.01                1.03            0.72                     0.92  2.19                           0.58
+LOGO: all others -> Clearwater-mod                           0.89                0.97            0.64                     0.78  3.53                           0.79
+LOGO: all others -> Snake-hist                               0.76                0.92            0.46                     0.62  2.44                           0.63
+LOGO: all others -> Snake-mod                                0.86                0.83            1.00                     0.91  3.01                           0.77
+
+Rating curve, in-domain (Snake-hist, repeated CV): RMSE 0.465  within2 0.58
+
+Rating curve + shift, median RMSE by k
+target  Clearwater-hist  Clearwater-mod  Snake-mod
+k                                                 
+0                  0.40            0.75       0.82
+2                  0.42            0.64       0.48
+3                  0.41            0.61       0.48
+5                  0.40            0.58       0.48
+8                  0.41             NaN       0.50
+10                 0.40             NaN       0.42
+15                 0.41             NaN        NaN
+
+             grp            d50_class  n  median_log_phi  median_Qb_kg_s  median_d50_mm
+Clearwater-hist coarse (d50 >= 2 mm)  2           -3.11            7.08          39.66
+Clearwater-hist    sand (d50 < 2 mm) 45           -0.87            2.05           0.49
+ Clearwater-mod coarse (d50 >= 2 mm)  5           -3.68            1.63          63.88
+ Clearwater-mod    sand (d50 < 2 mm)  6           -1.99            0.14           0.44
+     Snake-hist coarse (d50 >= 2 mm) 15           -2.60           18.30          30.22
+     Snake-hist    sand (d50 < 2 mm) 30           -0.62            4.12           0.56
+      Snake-mod coarse (d50 >= 2 mm)  8           -3.59            2.79          40.70
+      Snake-mod    sand (d50 < 2 mm)  8           -1.37            1.47           0.88
+
+           group     n  var_log_phi  var_log_Qb  var_1.5_log_d50  r2_log_phi_vs_log_d50  r2_log_Qb_vs_log_d50
+Clearwater-hist  47.0        0.400       0.238            0.344                  0.482                 0.097
+ Clearwater-mod  11.0        1.165       0.493            2.417                  0.851                 0.643
+     Snake-hist  45.0        0.843       0.302            1.501                  0.835                 0.505
+      Snake-mod  16.0        1.375       0.239            1.644                  0.858                 0.160
+            all 119.0        1.109       0.400            1.354                  0.735                 0.197
+
+ model                                          GBM (5 predictors)  GBM tuned (Optuna)  Lin: log theta  Lin: log theta + log d*  Rating curve (log Qb ~ log Q)
+scenario                                                                                                                                                     
+A1 time: S-hist -> S-mod                                     0.95                0.95            0.90                     0.89                           0.46
+A2 space: S-hist -> C-hist                                   0.31                0.20            0.58                     0.58                           0.65
+A3 space+time: S-hist -> C-mod                               0.69                0.84            0.87                     0.81                           0.53
+A4 chronological: Snake <=2009 -> 2010-11                    0.83                0.85            0.78                     0.78                           0.22
+A5 chronological+place: Snake <=2009 -> C-mod                0.79                0.79            0.87                     0.81                           0.53
+LOGO: all others -> Clearwater-hist                          0.59                0.50            0.58                     0.57                           0.65
+LOGO: all others -> Clearwater-mod                           0.78                0.90            0.87                     0.92                           0.53
+LOGO: all others -> Snake-hist                               0.83                0.75            0.85                     0.72                           0.37
+LOGO: all others -> Snake-mod                                0.95                0.95            0.90                     0.88                           0.46
+Mean |Shapley| share by predictor (fixed XGBoost, source = Snake-hist)
+group    Clearwater-hist  Clearwater-mod  Snake-hist  Snake-mod
+feature                                                        
+Dd50                0.11            0.06        0.06       0.06
+Frd                 0.03            0.01        0.02       0.01
+WD                  0.01            0.01        0.06       0.04
+dstar               0.10            0.04        0.05       0.03
+theta               0.75            0.88        0.82       0.86
+
+Share of attribution carried by predictors that contain d50 (all except W/D)
+grain                               False  share_of_grain_size_derived_predictors
+model              group                                                         
+GBM (5 predictors) Clearwater-hist   0.01                                    0.99
+                   Clearwater-mod    0.01                                    0.99
+                   Snake-hist        0.06                                    0.94
+                   Snake-mod         0.04                                    0.96
+GBM tuned (Optuna) Clearwater-hist   0.01                                    0.99
+                   Clearwater-mod    0.00                                    1.00
+                   Snake-hist        0.07                                    0.93
+                   Snake-mod         0.05                                    0.95
+
+Pearson correlation of log10 predictors (all samples)
+       theta   Frd  Dd50    WD  dstar
+theta   1.00  0.98  0.92  0.18  -0.91
+Frd     0.98  1.00  0.96 -0.02  -0.95
+Dd50    0.92  0.96  1.00 -0.06  -1.00
+WD      0.18 -0.02 -0.06  1.00   0.04
+dstar  -0.91 -0.95 -1.00  0.04   1.00
+
+Period offset (modern minus historical, log10 units) under analysis variants
+river                                                     Clearwater  Snake
+variant                                                                    
+Adjusted for sand/gravel class                                 -0.86  -0.80
+Baseline                                                       -0.86  -0.80
+Gravel-mode samples only                                         NaN  -1.09
+Leave-one-modern-year-out (max)                                -0.70  -0.64
+Leave-one-modern-year-out (min)                                -1.03  -0.89
+Modern Manning n x0.8                                          -0.63  -0.57
+Modern Manning n x1.2                                          -1.05  -0.98
+Random Manning n (CV 20%), median and 2.5-97.5% of draws       -0.87  -0.80
+Sand-mode samples only                                         -0.99  -0.53
+Tons read as metric tons                                       -0.82  -0.76
+Without the Elwha-sampler sample                               -0.82    NaN
+
+Transfer RMSE vs modern Manning-n multiplier
+n_multiplier                       0.8   0.9   1.0   1.1   1.2
+model              scenario                                   
+GBM (5 predictors) A1 time        0.81  0.81  0.87  0.95  1.05
+                   A2 place       1.00  1.00  1.00  1.00  1.00
+                   A3 place+time  0.79  0.80  0.82  0.83  0.84
+Lin: log theta     A1 time        0.78  0.87  0.95  1.03  1.10
+                   A2 place       0.53  0.53  0.53  0.53  0.53
+                   A3 place+time  0.51  0.59  0.67  0.75  0.82
+
+Calibration order
+         target          model  k  rmse_unadapted  rmse_chronological  rmse_random_median
+      Snake-mod Lin: log theta  3            1.01                0.61                0.54
+      Snake-mod Lin: log theta  5            0.99                0.50                0.55
+      Snake-mod   Rating curve  3            0.86                0.49                0.48
+      Snake-mod   Rating curve  5            0.86                0.47                0.47
+Clearwater-hist Lin: log theta  3            0.54                0.40                0.40
+Clearwater-hist Lin: log theta  5            0.52                0.40                0.40
+Clearwater-hist   Rating curve  3            0.41                0.43                0.40
+Clearwater-hist   Rating curve  5            0.35                0.44                0.40
+ Clearwater-mod Lin: log theta  3            0.76                0.62                0.43
+ Clearwater-mod Lin: log theta  5            0.80                0.48                0.44
+ Clearwater-mod   Rating curve  3            0.84                0.69                0.59
+ Clearwater-mod   Rating curve  5            0.89                0.66                0.59
+
+Input-set sensitivity
+                                     scenario                                  model  RMSE  bias
+                     A1 time: S-hist -> S-mod XGBoost, no grain size (Q, W, D, V, S)  0.52  0.40
+                     A1 time: S-hist -> S-mod                    XGBoost, theta only  0.89  0.68
+                   A2 space: S-hist -> C-hist XGBoost, no grain size (Q, W, D, V, S)  0.62 -0.16
+                   A2 space: S-hist -> C-hist                    XGBoost, theta only  0.88 -0.76
+               A3 space+time: S-hist -> C-mod XGBoost, no grain size (Q, W, D, V, S)  0.89  0.46
+               A3 space+time: S-hist -> C-mod                    XGBoost, theta only  0.83  0.61
+    A4 chronological: Snake <=2009 -> 2010-11 XGBoost, no grain size (Q, W, D, V, S)  0.59  0.39
+    A4 chronological: Snake <=2009 -> 2010-11                    XGBoost, theta only  0.98  0.74
+A5 chronological+place: Snake <=2009 -> C-mod XGBoost, no grain size (Q, W, D, V, S)  0.73  0.20
+A5 chronological+place: Snake <=2009 -> C-mod                    XGBoost, theta only  0.77  0.48
+                      scope covariate  spearman_rho  p_value
+   modern river-years (n=8) prev_peak        -0.738    0.037
+   modern river-years (n=8)   wy_peak         0.048    0.911
+   modern river-years (n=8)        ct         0.143    0.736
+   modern river-years (n=8)       q30        -0.262    0.531
+   modern river-years (n=8)  flow_pct        -0.571    0.139
+Clearwater-hist (n=8 years) prev_peak        -0.286    0.493
+ Clearwater-mod (n=4 years) prev_peak        -0.800    0.200
+     Snake-hist (n=7 years) prev_peak        -0.107    0.819
+      Snake-mod (n=4 years) prev_peak        -0.800    0.200
+                                   model  rmse_leave_one_river_year_out  n_samples
+                          Constant shift                          0.497         27
+      Constant shift + log previous peak                          0.416         27
+                    River-specific shift                          0.516         27
+River-specific shift + log previous peak                          0.437         27
+ spearman_rho  p_permutation_two_sided  n_river_years  n_permutations
+      -0.7381                   0.0451              8           20000
+     river                                          component  ratio   p05   p95  mean_yield_hist_kt  mean_yield_modern_kt  n_hist_years  n_modern_years  q_min    q_max
+     Snake                        Total (modern / historical)  0.174 0.106 0.343              65.827                11.423             7               4  878.0 4020.986
+     Snake Flow-regime part (modern flows, historical rating)  0.914 0.762 1.049              65.827                11.423             7               4  878.0 4020.986
+     Snake           Rating part (modern / historical rating)  0.190 0.118 0.396              65.827                11.423             7               4  878.0 4020.986
+Clearwater                        Total (modern / historical)  0.233 0.124 0.616              16.095                 3.755             8               4  312.0 2740.000
+Clearwater Flow-regime part (modern flows, historical rating)  1.052 1.013 1.067              16.095                 3.755             8               4  312.0 2740.000
+Clearwater           Rating part (modern / historical rating)  0.222 0.118 0.589              16.095                 3.755             8               4  312.0 2740.000

@@ -1,0 +1,29 @@
+variant,river,relation,offset,ci_low,ci_high
+Baseline,Clearwater,theta,-0.8599,-1.2007,-0.5098
+Baseline,Clearwater,Q,-0.6211,-0.9566,-0.2583
+Tons read as metric tons,Clearwater,theta,-0.8176,-1.1262,-0.4593
+Tons read as metric tons,Clearwater,Q,-0.5788,-0.9131,-0.235
+Modern Manning n x0.8,Clearwater,theta,-0.6266,-0.9806,-0.2226
+Modern Manning n x1.2,Clearwater,theta,-1.0505,-1.3639,-0.7059
+"Random Manning n (CV 20%), median and 2.5-97.5% of draws",Clearwater,theta,-0.8691,-0.9954,-0.7379
+Adjusted for sand/gravel class,Clearwater,theta,-0.859,-1.1708,-0.5052
+Sand-mode samples only,Clearwater,theta,-0.9863,-1.335,-0.5751
+Without the Elwha-sampler sample,Clearwater,theta,-0.8187,-1.2196,-0.4058
+Leave-one-modern-year-out (min),Clearwater,theta,-1.0325,,
+Leave-one-modern-year-out (max),Clearwater,theta,-0.7019,,
+Leave-one-modern-year-out (min),Clearwater,Q,-0.7402,,
+Leave-one-modern-year-out (max),Clearwater,Q,-0.5246,,
+Baseline,Snake,theta,-0.7999,-1.0367,-0.5948
+Baseline,Snake,Q,-0.6962,-0.9421,-0.4472
+Tons read as metric tons,Snake,theta,-0.7576,-0.999,-0.5188
+Tons read as metric tons,Snake,Q,-0.6539,-0.9051,-0.4132
+Modern Manning n x0.8,Snake,theta,-0.5747,-0.8478,-0.36
+Modern Manning n x1.2,Snake,theta,-0.9839,-1.2403,-0.7618
+"Random Manning n (CV 20%), median and 2.5-97.5% of draws",Snake,theta,-0.8023,-0.9102,-0.7133
+Adjusted for sand/gravel class,Snake,theta,-0.8,-1.0729,-0.5722
+Sand-mode samples only,Snake,theta,-0.5318,-0.8214,-0.1741
+Gravel-mode samples only,Snake,theta,-1.0899,-1.5258,-0.7952
+Leave-one-modern-year-out (min),Snake,theta,-0.8905,,
+Leave-one-modern-year-out (max),Snake,theta,-0.6426,,
+Leave-one-modern-year-out (min),Snake,Q,-0.7283,,
+Leave-one-modern-year-out (max),Snake,Q,-0.6554,,

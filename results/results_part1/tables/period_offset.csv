@@ -1,0 +1,5 @@
+river,quantity,modern_minus_hist,CI95_low,CI95_high,factor
+Clearwater,log10(phi) at equal theta,-0.86,-1.183,-0.501,0.138
+Clearwater,log10(Qb) at equal Q,-0.621,-0.945,-0.278,0.239
+Snake,log10(phi) at equal theta,-0.8,-1.044,-0.564,0.159
+Snake,log10(Qb) at equal Q,-0.696,-0.953,-0.461,0.201
