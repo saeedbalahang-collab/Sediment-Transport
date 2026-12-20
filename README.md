@@ -1,6 +1,6 @@
 # Time versus place in the transferability of machine-learning bed-load models
 
-Code and data for the paper *Time versus place in the transferability of machine-learning bed-load models: evidence from the lower Snake and Clearwater Rivers* (S. Balahang, C. Abdi Chooplou, S. Abolfathi).
+Code and data for the manuscript *Time versus place in the transferability of machine-learning bed-load models: evidence from the lower Snake and Clearwater Rivers* (S. Balahang, C. Abdi Chooplou, S. Abolfathi).
 
 The study tests how bed-load transport models transfer across **time** and **place** using 119 Helley-Smith measurements from the Snake River near Anatone (WA) and the Clearwater River at Spalding (ID), sampled in 1972-1979 and 2008-2011. It compares a sediment rating curve, log-linear models, XGBoost (fixed and Optuna-tuned) and a Meyer-Peter & Mueller reference under zero-shot and few-shot transfer, and adds Shapley attribution, sensitivity analyses and a hydroclimatic analysis.
 
